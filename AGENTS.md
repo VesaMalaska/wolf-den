@@ -10,7 +10,7 @@ Wolf Den is a local-first, keyboard-driven developer cockpit. Favor the smallest
 
 - Read `README.md`, [HandyLab v2 workflow](docs/HANDYLAB-WORKFLOW.md), [Roadmap](docs/ROADMAP.md), and **every ordered GitHub issue** of an expressly assigned Chunk. Inspect relevant code, tests, dependencies and current Git status first.
 - Read [v0.3 UX/config spec](docs/V0.3-UX-AND-CONFIG-SPEC.md) if changing shipped cockpit behavior and [Project Status Contract plan](docs/PROJECT-STATUS-CONTRACT-PLAN.md) when planning v0.4.
-- **v0.4's eight foundational contract decisions were approved on 2026-12-03**, and its P04 Phase/Chunk plan is proposed in the roadmap. **No Chunk or implementation issue list is authorized yet**: obtain WOLFY approval for the specific executable Chunk and real ordered issues before coding. The v0.4 document plan alone is not execution permission.
+- **v0.4's eight foundational contract decisions were approved on 2026-12-03**, and its P04 Phase/Chunk plan is proposed in the roadmap. **P04-C01 now has three real ordered issues in the standalone contract repo, but no Chunk has implementation authorization**: obtain explicit WOLFY approval for that specific Chunk before coding. The v0.4 document plan alone is not execution permission.
 - Stop and explain substantive conflicts, incomplete issue lists, unsafe state or scope drift rather than inventing product decisions.
 
 ## Local skills — use deliberately

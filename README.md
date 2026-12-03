@@ -11,7 +11,7 @@ Wolf Den answers three questions:
 
 **Latest published release: [v0.3.0](https://github.com/VesaMalaska/wolf-den/releases/tag/v0.3.0)** (2026-11-19), following real Kitty acceptance and [v0.3 QA](docs/V0.3-RELEASE-QA.md). It includes the cockpit/radar, configurable Wolfy Dark theme, keyboard-driven Settings, safe project registration editing and manual Next Action. The direct cockpit Next Action editor ([#28](https://github.com/VesaMalaska/wolf-den/issues/28)) remains deferred.
 
-**Now planning v0.4.0 — Project Status Contract & Discovery.** The eight foundational design decisions were approved by WOLFY on 2026-12-03. See the [contract design](docs/PROJECT-STATUS-CONTRACT-PLAN.md), proposed [P04 Phase and Chunks](docs/ROADMAP.md), and [HandyLab v2 workflow](docs/HANDYLAB-WORKFLOW.md). The design is approved, **but no v0.4 implementation issues or executable Chunks are authorized yet**.
+**Now planning v0.4.0 — Project Status Contract & Discovery.** The eight foundational design decisions were approved by WOLFY on 2026-12-03. See the [contract design](docs/PROJECT-STATUS-CONTRACT-PLAN.md), proposed [P04 Phase and Chunks](docs/ROADMAP.md), and [HandyLab v2 workflow](docs/HANDYLAB-WORKFLOW.md). The design is approved, and [the contract repository](https://github.com/VesaMalaska/project-status-contract) now has three C01 Task issues; **no executable v0.4 Chunk is authorized yet**.
 
 ## v0.4 design — producer-owned status (not implemented)
 

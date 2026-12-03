@@ -56,7 +56,7 @@ Unknown information stays unknown: the producer writes `null` (or `state: "unkno
 
 ## Contract package, CLI and Git policy
 
-WOLFY approved a **small independent GitHub repository/package** for the schema, example fixtures, CLI and optionally generated TS types, rather than coupling producers to Wolf Den's runtime. Repository name, initial installation/distribution mechanism and generation/validator tooling are implementation choices to resolve in P04-C01. No publishing pipeline, framework, or elaborate package infrastructure is authorized merely for this contract.
+WOLFY approved a **small independent GitHub repository/package** for the schema, example fixtures, CLI and optionally generated TS types, rather than coupling producers to Wolf Den's runtime. The approved standalone repository is [VesaMalaska/project-status-contract](https://github.com/VesaMalaska/project-status-contract). Initial installation/distribution mechanism and generation/validator tooling remain implementation choices for P04-C01. No publishing pipeline, framework, or elaborate package infrastructure is authorized merely for this contract.
 
 Minimal CLI commands:
 
@@ -99,7 +99,7 @@ The [roadmap](ROADMAP.md) is authoritative for the proposed **P04 → v0.4.0** P
 3. **P04-C03 — Wolf Den Status Discovery**: read-only provider, schema validation and independent missing/error/refresh behavior.
 4. **P04-C04 — Cockpit Status Integration**: truthful UI, accepted Next Action precedence, full automated/Kitty QA and release readiness.
 
-**C01 proposed Tasks are detailed in the roadmap for review; C02–C04 are outlines only.** No new issues, milestone, repository, code or executable Chunk have been created by this plan. A Chunk requires WOLFY's specific authorization and **real ordered GitHub Task links** before Dingu may execute it. One feature branch and generally one draft PR per Chunk in the **repository being changed**, followed by integrated QA and WOLFY APPROVAL. Wolf Den PRs target `development`; external repositories follow their explicitly approved integration branch. A v0.4 release remains a separate human gate.
+**C01 has three created Task issues in the standalone repository, linked in the roadmap, but execution is still gated. C02–C04 are outlines only.** The repo is initialized; no schema, CLI, reporter or Wolf Den runtime has been implemented and no executable Chunk has been authorized. A Chunk requires WOLFY's specific authorization and **real ordered GitHub Task links** before Dingu may execute it. One feature branch and generally one draft PR per Chunk in the **repository being changed**, followed by integrated QA and WOLFY APPROVAL. Wolf Den PRs target `development`; external repositories follow their explicitly approved integration branch. A v0.4 release remains a separate human gate.
 
 ## v0.4 acceptance and scope boundaries
 
