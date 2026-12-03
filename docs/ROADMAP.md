@@ -1,12 +1,12 @@
 # Wolf Den Roadmap
 
-**Status:** v0.3.0 released; v0.4 Project Status Contract & Discovery is in planning. Historical v0.1–v0.3 sections below record earlier plans. See the [v0.3.0 release](https://github.com/VesaMalaska/wolf-den/releases/tag/v0.3.0) and [v0.3 QA report](V0.3-RELEASE-QA.md).
+**Status:** v0.3.0 released; **eight v0.4 contract decisions approved on 2026-12-03**. P04 Chunk plan is proposed for review, not authorized for implementation. Historical v0.1–v0.3 sections below record earlier plans. See the [v0.3.0 release](https://github.com/VesaMalaska/wolf-den/releases/tag/v0.3.0) and [v0.3 QA report](V0.3-RELEASE-QA.md).
 
 ## HandyLab v2 workflow — future development
 
 Wolf Den now uses the [HandyLab v2 workflow](HANDYLAB-WORKFLOW.md) for newly authorized work. **Phase** = one release version; **Chunk** = a coherent integrated outcome; **Task** = an ordered GitHub issue. Dingu can implement all Tasks inside a specifically approved Chunk with one branch, normally one draft PR to `development`, and **one WOLFY QA/approval gate for the combined Chunk**. Release approval is separate.
 
-Older v0.1–v0.3 issue-per-PR instructions below are historical records, not v0.4 execution rules. **There is no approved executable v0.4 Chunk or issue list yet.** Finalize its contract decisions together before implementation. This workflow upgrade neither authorizes code changes for v0.4 nor modifies its approved scope.
+Older v0.1–v0.3 issue-per-PR instructions below are historical records, not v0.4 execution rules. **There is no approved executable v0.4 Chunk or real Task issue list yet.** The contract decisions are approved; review the proposed P04 Chunk plan below before creating implementation issues or writing code.
 
 ## Product goal
 Make it easier to understand project state, identify attention items, and resume development across several independent repositories. Wolf Den is a hybrid: informative dashboard plus a handful of safe quick actions.
@@ -152,21 +152,68 @@ The approved direction and architecture are specified in [v0.3 Cockpit UX, theme
 
 **Release gate:** accessible keyboard navigation and readable 120×32, 100×25, 80×24, 56×22 and 42×18 displays; verified safe configuration mutations, failure recovery and real Kitty usability. Tag/release only with explicit owner approval.
 
-## Future initiative — producer-independent project status (direction agreed; not scheduled)
+## P04 — v0.4.0 · Project Awareness (proposed Chunk plan)
 
-**Outcome:** Replace the need to maintain Next Action manually by passively reading a small, producer-owned project status snapshot. Wolf Den must not know or care whether it was written by HandyLab, TopHat or another workflow. This remains a separately approved future initiative **after v0.3**. v0.3 retains the manual display and Settings → Projects editing; deferring #28 does not implement or change status-source precedence.
+**Goal:** Wolf Den displays trustworthy, producer-owned project status without manual duplication of Next Action. It remains a passive read-only consumer, independent of HandyLab or any other producer.
 
-See [Project Status Contract & Discovery — future plan](PROJECT-STATUS-CONTRACT-PLAN.md) for responsibilities, acceptance criteria, and unresolved decisions.
+**Architecture decisions:** WOLFY approved all eight contract choices on **2026-12-03**: fixed `.project-status/status.json`, seven required fields + optional `attentionReason`, five workflow states, explicit nullable unknown values, standalone contract repo, Git-ignore by default, reported Next Action precedence and age display without expiry. See the [v0.4 contract plan](PROJECT-STATUS-CONTRACT-PLAN.md) for precise fields and fallback rules. The [future direction](FUTURE-DIRECTION.md) is a separate vision, **not** additional v0.4 scope.
 
-### Minimal deliverables
+**Phase release acceptance (proposal):**
+- [ ] Portable schema, examples, optional derived TS types and minimal safe `init`/`validate` CLI available independent of Wolf Den.
+- [ ] Reporter skill in HandyLab Skills Library with explicit human setup; one producer pilot produces validated, truthful snapshots.
+- [ ] Wolf Den reads/validates optional status from registered projects only; missing/invalid/unreadable states never break Git/GitHub.
+- [ ] Selected-project UI shows source, work status, human attention, timestamp/age and approved Next Action/fallback logic in wide and compact terminals.
+- [ ] Relevant automated checks and real Kitty/WOLFY end-to-end acceptance completed and limitations documented.
+- [ ] **WOLFY separately authorizes v0.4.0 tag and GitHub Release**; merging Chunks alone is not release approval.
 
-1. A **versioned JSON snapshot contract** with JSON Schema as the portable validation source and derived TypeScript types for projects that want them. Do not require TypeScript to produce valid status.
-2. A **tiny standalone validator CLI** supporting `init` and `validate`; schema validation catches structural mistakes, while the producer remains responsible for truthfulness.
-3. A reusable **Project Status Reporter skill** in the external HandyLab Skills Library, plus explicit human setup instructions to require the skill in the normal agent workflow.
-4. A **read-only Wolf Den consumer** discovering the optional file in each registered project, validating and displaying current work, last completed work, next action, attention needed and freshness. Existing Git/GitHub facts remain independent.
-5. A deliberate **Next Action precedence/migration** design: prefer valid producer-reported actions when available, retain the manual field during transition, and decide fallback behavior before implementation.
+**Integration:** Wolf Den implementation branches originate from `development` and PRs target `development`. Independent contract and Skills Library repos use their own approved integration branches. Normally one branch and one **draft PR per approved Chunk**; WOLFY acceptance is at the integrated Chunk gate, not after every Task. No v0.4 milestone or Task issues have been created yet. **All Chunk boundaries below are proposed, not implementation authorization.**
 
-**HandyLab philosophy:** dead simple, enough to do the job and nothing more. One snapshot file to start; no event system, background agent monitoring, database, service, orchestration or project auto-discovery. Finalize file path, exact fields, distribution and tracked/ignored policy when implementation is scheduled. Create focused implementation issues only after the contract is reviewed; each needs a separate PR and human approval.
+### P04-C01 — Portable Project Status Contract & CLI (next proposed Chunk)
+
+**Outcome:** A producer-agnostic v1 snapshot is verifiable and safely initializable without installing or importing Wolf Den.
+
+**Integration repository:** new independent small GitHub repository/package (approved direction; exact name and setup to be chosen as part of this Chunk). This is a separate-repo deliverable, **not a Wolf Den runtime change**.
+
+**In scope:** fixed project-relative path, seven required fields + optional `attentionReason`, five states, nullable unknowns, JSON Schema as source of truth, small example fixtures, optional generated TS types, safe `init`/`validate` CLI, simple usage/ignore guidance.
+
+**Out of scope:** Wolf Den provider/UI, reporter skill, PR/issue/commit references, agent-session state, workflows/queues, publishing infrastructure, daemon, database, automatic project discovery or `.gitignore` edits by the CLI.
+
+**Integrated acceptance:**
+- [ ] Valid and unknown-valued example snapshots pass **the same runtime schema validation**; missing fields, wrong version, malformed JSON and invalid types fail with useful path-specific errors.
+- [ ] `project-status init` creates a minimal valid snapshot at `.project-status/status.json`; invoking it again refuses overwrite without harming existing data.
+- [ ] `project-status validate` works independently of Wolf Den and signals errors with nonzero exit status; non-TypeScript producers can use the schema/CLI.
+- [ ] Optional TS types are generated from the same authoritative JSON Schema, not duplicated by hand.
+- [ ] Clear minimal setup, Git-ignore guidance and limitations; no dependency on HandyLab internals.
+- [ ] The combined deliverable has actual command/test evidence and an **unmerged** draft Chunk PR ready for WOLFY QA.
+
+**Proposed Task order — issue drafts only (no GitHub issues yet):**
+1. **Define the standalone contract repository, JSON Schema and fixtures.** Accept the approved field/enum/null rules; document exact producer-owned file location. Verification: valid, explicitly unknown and rejected fixtures against schema.
+2. **Derive optional TypeScript types and verify portability.** Keep JSON Schema authoritative; demonstrate TS compile-time types and non-TS JSON validation without a Wolf Den import. Verification: generated artifact reproducibility, compatible examples.
+3. **Implement minimal `init`/`validate` CLI and instructions.** Make initialization exclusive/non-destructive, validation diagnostic and nonzero on errors, with simple documented invocation. Verification: success, invalid input, missing file, existing-file and permission failure paths.
+
+**Dependencies:** WOLFY has approved the eight contract decisions. Before execution, WOLFY must approve the Chunk scope and actual ordered issue list; set up the external repository deliberately. No unrelated Phase can be started by this assignment.
+
+**WOLFY demonstration:** From a separate non-Wolf-Den project directory, initialize and validate; reject an invalid snapshot; show a second initialization did not overwrite the original. No GUI QA is required for this docs/CLI-focused Chunk.
+
+### P04-C02 — Project Status Reporter skill & pilot (future outline)
+
+**Outcome:** An explicitly configured producer maintains validated, truthful snapshots at meaningful workflow transitions.
+
+**Expected scope:** reusable reporter skill in HandyLab Skills Library, human setup instructions requiring its use through agent instructions, and one pilot project/reporting handoff. **Dependency:** accepted C01 schema/CLI. Do not prescribe HandyLab-specific fields or assume every project has an agent. **Detail Task issues only after C01 approval/acceptance.**
+
+### P04-C03 — Read-only status discovery (future outline)
+
+**Outcome:** Wolf Den can load optional producer snapshots independently of Git/GitHub, with typed, tested missing/available/invalid/unreadable states and correct refresh/reconciliation behavior.
+
+**Expected scope:** validation with authoritative shared schema, registered-directory-only reading, no status-file writes, isolated failures and path-change/async safety. **Dependency:** accepted C01 contract (C02 is useful for real-world fixtures, not a mandatory new runtime coupling). **Detail Task issues when this Chunk approaches.**
+
+### P04-C04 — Cockpit integration and migration (future outline)
+
+**Outcome:** The user sees the last reported work state, attention and age plus correctly attributed Next Action in normal and compact OpenTUI.
+
+**Expected scope:** producer-first Next Action precedence with approved manual fallbacks, source/age/error labels, preservation of Settings manual editing and independent Git/GitHub, automated/PTY checks and real Kitty WOLFY QA. **Dependency:** accepted C03 provider; a pilot reported snapshot from C02 supports end-to-end acceptance. **Detail Task issues when this Chunk approaches.**
+
+**P04 exclusions:** Where Was I?, recent commits, cross-project review queue, search/filters, optional document discovery, agent awareness/interaction, background monitoring, database, orchestrator or additional UI framework. Reassess separately after real use; issue #28 remains deferred.
 
 ## Later candidates (not approved for implementation)
 'Where Was I?' resume summary, recent commits, filters/search, cross-repo review queue, optional doc extraction and project discovery. Later ideas: Codex integration, session handovers and notifications. Add only to solve observed needs.

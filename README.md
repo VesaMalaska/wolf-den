@@ -8,17 +8,16 @@ Wolf Den answers three questions:
 3. Where did I leave off, and what should I do next?
 
 ## Status
-**v0.3.0 is prepared for release but is not tagged or published yet.** v0.2.0 remains the latest published release. The v0.3 implementation and owner acceptance are complete; see the [prepared v0.3.0 release notes](docs/V0.3-RELEASE-NOTES.md) and [v0.3 QA report](docs/V0.3-RELEASE-QA.md). The [v0.2.0 GitHub release](https://github.com/VesaMalaska/wolf-den/releases/tag/v0.2.0) remains available.
 
-## v0.3.0 release candidate — owner acceptance passed; publication pending
+**Latest published release: [v0.3.0](https://github.com/VesaMalaska/wolf-den/releases/tag/v0.3.0)** (2026-11-19), following real Kitty acceptance and [v0.3 QA](docs/V0.3-RELEASE-QA.md). It includes the cockpit/radar, configurable Wolfy Dark theme, keyboard-driven Settings, safe project registration editing and manual Next Action. The direct cockpit Next Action editor ([#28](https://github.com/VesaMalaska/wolf-den/issues/28)) remains deferred.
 
-The `development` branch integrates the v0.3 cockpit hierarchy and project radar, customizable **Wolfy Dark** semantic theme, keyboard-accessible Settings, and safe Add/Edit/Remove Project and manual Next Action editing through Settings → Projects. These features are **implemented on development, not included in the v0.2.0 release**. Automated and PTY verification passed. On **November 19, 2026**, WOLFY completed real Kitty acceptance and reported **all seven checks passed**. No known release blockers remain following owner acceptance; the v0.3.0 tag and GitHub Release still require separate authorization. See the [v0.3 release QA report and owner acceptance record](docs/V0.3-RELEASE-QA.md), [specification](docs/V0.3-UX-AND-CONFIG-SPEC.md), and [roadmap](docs/ROADMAP.md). The direct cockpit shortcut/editor (#28) is deferred beyond v0.3.
+**Now planning v0.4.0 — Project Status Contract & Discovery.** The eight foundational design decisions were approved by WOLFY on 2026-12-03. See the [contract design](docs/PROJECT-STATUS-CONTRACT-PLAN.md), proposed [P04 Phase and Chunks](docs/ROADMAP.md), and [HandyLab v2 workflow](docs/HANDYLAB-WORKFLOW.md). The design is approved, **but no v0.4 implementation issues or executable Chunks are authorized yet**.
 
-## Future direction — automatic project status (planned)
+## v0.4 design — producer-owned status (not implemented)
 
-A future [Project Status Contract & Discovery initiative](docs/PROJECT-STATUS-CONTRACT-PLAN.md) will let Wolf Den passively read a **producer-owned, versioned JSON status snapshot** from each registered project. HandyLab, TopHat, or any other workflow could publish the same format; Wolf Den will not need to know which one. Planned supporting pieces are a portable JSON Schema, optional TypeScript types, a minimal `init`/`validate` CLI, and a reusable agent reporting skill with explicit human setup instructions.
+A separate versioned JSON Schema and minimal `init`/`validate` CLI will define `.project-status/status.json` in registered projects; a reusable reporter skill will live in HandyLab Skills Library. Wolf Den will be a **read-only** consumer, displaying last-reported work, attention, Next Action source and snapshot age. Valid producer `nextAction: null` remains unknown; missing/invalid/unreadable reports use a visibly labeled manual fallback. Snapshot files are Git-ignored by default as a setup convention; no live agent inference or background service.
 
-This is **not implemented**. The registry's manually authored Next Action remains the current behavior through the approved v0.3 work; migration to reported next actions will be designed separately. The guiding rule is to keep the solution dead simple, without agent orchestration or background services.
+The broader [future direction](docs/FUTURE-DIRECTION.md) covers tentative v0.5 Agent Awareness and later ideas, not extra v0.4 requirements. The shipped v0.3.0 app still uses manual Next Action from its registry.
 
 ## Open source and portfolio
 
