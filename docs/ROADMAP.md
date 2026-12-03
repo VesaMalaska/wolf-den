@@ -6,7 +6,7 @@
 
 Wolf Den now uses the [HandyLab v2 workflow](HANDYLAB-WORKFLOW.md) for newly authorized work. **Phase** = one release version; **Chunk** = a coherent integrated outcome; **Task** = an ordered GitHub issue. Dingu can implement all Tasks inside a specifically approved Chunk with one branch, normally one draft PR to `development`, and **one WOLFY QA/approval gate for the combined Chunk**. Release approval is separate.
 
-Older v0.1–v0.3 issue-per-PR instructions below are historical records, not v0.4 execution rules. **There is no approved executable v0.4 Chunk or real Task issue list yet.** The contract decisions are approved; review the proposed P04 Chunk plan below before creating implementation issues or writing code.
+Older v0.1–v0.3 issue-per-PR instructions below are historical records, not v0.4 execution rules. **P04-C01 now has three real Task issues in the separate contract repository; no executable Chunk is authorized yet.** Review the ordered links below, then obtain explicit WOLFY kickoff approval before writing implementation code.
 
 ## Product goal
 Make it easier to understand project state, identify attention items, and resume development across several independent repositories. Wolf Den is a hybrid: informative dashboard plus a handful of safe quick actions.
@@ -166,7 +166,7 @@ The approved direction and architecture are specified in [v0.3 Cockpit UX, theme
 - [ ] Relevant automated checks and real Kitty/WOLFY end-to-end acceptance completed and limitations documented.
 - [ ] **WOLFY separately authorizes v0.4.0 tag and GitHub Release**; merging Chunks alone is not release approval.
 
-**Integration:** Wolf Den implementation branches originate from `development` and PRs target `development`. Independent contract and Skills Library repos use their own approved integration branches. Normally one branch and one **draft PR per approved Chunk**; WOLFY acceptance is at the integrated Chunk gate, not after every Task. No v0.4 milestone or Task issues have been created yet. **All Chunk boundaries below are proposed, not implementation authorization.**
+**Integration:** Wolf Den implementation branches originate from `development` and PRs target `development`. Independent contract and Skills Library repos use their own approved integration branches. Normally one branch and one **draft PR per approved Chunk**; WOLFY acceptance is at the integrated Chunk gate, not after every Task. The separate contract repository now has three **P04-C01 Task issues**; no Wolf Den v0.4 milestone or other implementation issues have been created. **All Chunk boundaries remain proposed, not implementation authorization.**
 
 ### P04-C01 — Portable Project Status Contract & CLI (next proposed Chunk)
 
@@ -186,12 +186,14 @@ The approved direction and architecture are specified in [v0.3 Cockpit UX, theme
 - [ ] Clear minimal setup, Git-ignore guidance and limitations; no dependency on HandyLab internals.
 - [ ] The combined deliverable has actual command/test evidence and an **unmerged** draft Chunk PR ready for WOLFY QA.
 
-**Proposed Task order — issue drafts only (no GitHub issues yet):**
-1. **Define the standalone contract repository, JSON Schema and fixtures.** Accept the approved field/enum/null rules; document exact producer-owned file location. Verification: valid, explicitly unknown and rejected fixtures against schema.
-2. **Derive optional TypeScript types and verify portability.** Keep JSON Schema authoritative; demonstrate TS compile-time types and non-TS JSON validation without a Wolf Den import. Verification: generated artifact reproducibility, compatible examples.
-3. **Implement minimal `init`/`validate` CLI and instructions.** Make initialization exclusive/non-destructive, validation diagnostic and nonzero on errors, with simple documented invocation. Verification: success, invalid input, missing file, existing-file and permission failure paths.
+**Ordered Task issues — created in [project-status-contract](https://github.com/VesaMalaska/project-status-contract), but execution still requires approval:**
+1. [#1 — Define v1 JSON Schema and validation fixtures](https://github.com/VesaMalaska/project-status-contract/issues/1). Verify valid, unknown and rejected fixtures against schema.
+2. [#2 — Generate optional TypeScript types from the schema](https://github.com/VesaMalaska/project-status-contract/issues/2) (depends on #1). Verify reproducible types and non-TS portability.
+3. [#3 — Implement safe project-status `init` / `validate` CLI](https://github.com/VesaMalaska/project-status-contract/issues/3) (depends on #1; combined demonstration after #2). Verify init/no-overwrite/validate error paths.
 
-**Dependencies:** WOLFY has approved the eight contract decisions. Before execution, WOLFY must approve the Chunk scope and actual ordered issue list; set up the external repository deliberately. No unrelated Phase can be started by this assignment.
+The contract repo's [HandyLab setup and C01 roadmap](https://github.com/VesaMalaska/project-status-contract) are being prepared in a separate documentation PR. **Do not kick off C01 until the setup docs are accepted and WOLFY explicitly authorizes this Chunk.**
+
+**Dependencies:** WOLFY has approved the eight contract decisions. Before execution, WOLFY must approve the **specific C01 Chunk** and the three linked issue requirements, with the standalone repo's setup docs integrated. No other Chunk or Phase is authorized by this setup.
 
 **WOLFY demonstration:** From a separate non-Wolf-Den project directory, initialize and validate; reject an invalid snapshot; show a second initialization did not overwrite the original. No GUI QA is required for this docs/CLI-focused Chunk.
 
