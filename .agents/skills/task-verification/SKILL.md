@@ -1,56 +1,51 @@
 ---
 name: task-verification
-description: Use when implementing testable behavior, fixing bugs, selecting Vitest or Playwright coverage, validating a completed Task, or preparing a truthful verification report for a PR.
+description: Use during HandyLab v2 Task implementation to select focused tests, verify observable acceptance criteria, and run integrated Chunk-level QA before PR handoff.
 ---
 
-# Task verification
+# Task verification — prove each Task, then the whole Chunk
 
-Verify the **assigned Task's observable acceptance criteria** with proportionate, reproducible evidence. Tests support confidence but do not replace human product and visual review.
+Tasks are verified **while a Chunk is being built**; the final acceptance gate is the **integrated Chunk**, not an independent human approval after each Task. Tests increase confidence but do not replace human product, accessibility or visual QA.
 
-## 1. Choose tests that match the change
+## 1. Choose proportionate tests
 
-- **Pure logic, registry/data contracts and state aggregation:** Prefer focused unit tests with deterministic fixtures.
-- **Bug fixes:** Reproduce the defect with a failing regression test when feasible, then fix and keep the test.
-- **OpenTUI behavior:** Test meaningful keyboard interaction, focus, state transitions, error/fallback text, and compact geometry; avoid brittle assertions against private implementation details.
-- **Terminal end-to-end flows:** Use appropriate PTY and real target-terminal checks for interaction, rendering, resizing and lifecycle behavior.
-- **OS/subprocess and persistence boundaries:** Test supported command execution and failure paths, registry validation, and atomic/conflict-aware writes when the Task changes those areas.
-- **Documentation-only Tasks:** Verify links, references, scope and internal consistency; do not run or claim irrelevant application tests.
+- **Pure logic, contracts and state conversion:** prefer deterministic unit tests using the repository's actual runner.
+- **Bug fixes:** reproduce a meaningful failure when feasible, then preserve a regression check that would fail if the bug returned.
+- **UI changes:** test relevant interactions, state transitions, async races, accessibility, cancellation and cleanup; avoid brittle tests of private internals.
+- **End-to-end journeys:** use an existing integration/browser/desktop harness when the change crosses those boundaries.
+- **Documentation-only Tasks:** check links, terminology, scope and internal consistency; do not claim unrelated app tests were run.
 
-## 2. Tests at stable, observable seams
+Use independent expected outcomes, not an assertion that merely restates the implementation. Mock external boundaries when sensible rather than whole chains of private collaborators.
 
-- Prefer the highest practical public or user-observable interface that can detect the Task's intended behavior; keep private implementation details free to change.
-- Derive expected values from requirements, a verified fixture or independent worked examples, **not by repeating the algorithm inside the assertion**.
-- Mock external/expensive boundaries when justified, not chains of internal collaborators. A test that stays green when the advertised behavior is broken provides false confidence.
-- Choose a small number of meaningful test seams proportionate to risk. No extra approval meeting is needed to select each test.
+## 2. Verify as implementation progresses
 
-## 3. Pragmatic TDD, not a ritual
+- For each GitHub Task, verify its stated acceptance criteria with the **smallest relevant checks**; record exactly what was run and any failures/limitations.
+- Do **not** automatically re-run every expensive full build, browser suite and lint after every trivial Task; run additional checks when a dependency, integration or risk makes them useful.
+- Continue to the next ordered Task in an approved Chunk without a human gate, unless the project explicitly requires an early checkpoint for risk.
+- Do not label a Task accepted or close its issue based solely on agent tests. Keep failed or unverified criteria visible.
 
-- Prefer a **red → green → refactor** loop for deterministic algorithms, mapping rules, public contracts and regressions where the expected result is understood.
-- Write a failing test before the behavior when that helps define the contract; implement the smallest correct change, then refactor while tests stay green.
-- Exploratory visual work may need a quick implementation/prototype to establish desired behavior. Once agreed, add appropriate tests before requesting review.
-- Do not require test files to precede *every* source edit, a fixed number of edge cases, arbitrary coverage percentages, or tests that merely duplicate the implementation.
-- Select important edge conditions based on risk: limits, empty/invalid input, replacement and cancellation races, failures, cleanup, and repeated operations where applicable.
+## 3. Run integrated Chunk QA
 
-## 4. Wolf Den terminal verification
+After all Tasks are implemented:
 
-For changes affecting the cockpit or project data, verify only the relevant properties:
+1. Re-read the Chunk's **combined acceptance criteria** and all issue criteria.
+2. Run applicable project-wide checks (typecheck, lint, tests, build, and relevant browser, desktop or CLI smoke tests) using the project's real commands.
+3. Check cross-Task interactions, error paths, regressions, scope boundaries, accidental files/secrets and the full diff.
+4. Report commands/results as **passed, failed or not run**, with reasons and manual QA instructions. Evidence from a simulator, PTY or test fixture must not be called real-device or visual acceptance.
+5. Hand over one draft Chunk PR for human inspection. **WOLFY APPROVAL** is required before merge/release; a green check cannot grant it.
 
-- Actual provider state is represented truthfully; unavailable GitHub must not hide local Git, and stale data must not appear fresh.
-- Keyboard selection, contextual hints, scrolling, help, refresh and quit still work for the changed view.
-- Normal and compact terminal dimensions remain legible and usable, including long branches, missing data and truncated text.
-- For visible UI changes, capture comparable terminal evidence and request real Kitty human acceptance; PTY snapshots and automated checks do not substitute for visual review.
-- For registry writes, preserve version-1 compatibility, detect conflicts, and never mutate registered repositories.
+## 4. Pragmatic TDD
 
-## 5. Run relevant gates and report honestly
+Use red → green → refactor when it clarifies deterministic algorithms, data contracts or regressions; do not make test-first editing a ritual for visual exploration or routine changes. Tests should catch meaningful future failures.
 
-- For code changes use the existing repository commands (currently `pnpm typecheck`, `pnpm test`, `pnpm build`) when applicable. Use PTY or real Kitty checks when UI behavior requires them; be clear which were actually performed.
-- Do not install new runners, add heavy QA infrastructure, or change tests unrelated to the Task merely to satisfy this skill.
-- Capture which commands ran, pass/fail outcome, and any useful artifact or reproduction instructions. Report environment limitations and **not run** checks with reasons.
-- Do not call a failing test green; do not claim real Kitty visual review, GUI interaction, screenshots, runtime profiling or release readiness unless actually verified.
-- If a critical acceptance criterion remains unverified, report it as a blocker or explicit review limitation rather than marking the Task complete.
+## 5. Conditional image-processing checks
 
-**Definition of evidence:** What changed, what was actually exercised, what passed/failed, and what still needs human judgment.
+Only for image-processing projects: test actual decoded/encoded data, original immutability, deterministic recipes (within stated tolerances), orientation, alpha, dimensions, preview/export parity, stale work cancellation and valid file bytes. Real-photo side-by-side QA can still require human judgment; a CSS-only visual effect is not proof that processing improved.
 
-**Test-design inspiration:** [Matt Pocock's TDD skill](https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd/SKILL.md). HandyLab intentionally keeps test-first conditional rather than mandatory for every edit.
+**Definition of evidence:** what changed, what was exercised, what passed or failed, and what still requires human judgment.
 
-**Wolf Den adaptation:** Project-specific wording adjusted from the source HandyLab Skills Library skill for this repository.
+**Test-design inspiration:** [Matt Pocock's TDD skill](https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd/SKILL.md). HandyLab keeps test-first conditional.
+
+## Wolf Den-specific checks
+
+For OpenTUI changes, test relevant keyboard/focus/scroll, compact dimensions and truthful provider states. Report PTY tests separately from real Kitty manual acceptance. For registry writes, protect version-1 compatibility and never mutate registered project repositories.
