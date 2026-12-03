@@ -1,6 +1,12 @@
 # Wolf Den Roadmap
 
-**Status:** v0.2.0 released following real Kitty acceptance. Implementation issues #9–#12 and release QA issue #13 are complete. See the [v0.2.0 release](https://github.com/VesaMalaska/wolf-den/releases/tag/v0.2.0) and [QA report](V0.2-RELEASE-QA.md).
+**Status:** v0.3.0 released; v0.4 Project Status Contract & Discovery is in planning. Historical v0.1–v0.3 sections below record earlier plans. See the [v0.3.0 release](https://github.com/VesaMalaska/wolf-den/releases/tag/v0.3.0) and [v0.3 QA report](V0.3-RELEASE-QA.md).
+
+## HandyLab v2 workflow — future development
+
+Wolf Den now uses the [HandyLab v2 workflow](HANDYLAB-WORKFLOW.md) for newly authorized work. **Phase** = one release version; **Chunk** = a coherent integrated outcome; **Task** = an ordered GitHub issue. Dingu can implement all Tasks inside a specifically approved Chunk with one branch, normally one draft PR to `development`, and **one WOLFY QA/approval gate for the combined Chunk**. Release approval is separate.
+
+Older v0.1–v0.3 issue-per-PR instructions below are historical records, not v0.4 execution rules. **There is no approved executable v0.4 Chunk or issue list yet.** Finalize its contract decisions together before implementation. This workflow upgrade neither authorizes code changes for v0.4 nor modifies its approved scope.
 
 ## Product goal
 Make it easier to understand project state, identify attention items, and resume development across several independent repositories. Wolf Den is a hybrid: informative dashboard plus a handful of safe quick actions.
